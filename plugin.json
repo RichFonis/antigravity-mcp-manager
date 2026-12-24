@@ -1,0 +1,5 @@
+{
+  "name": "mcp-manager",
+  "version": "1.0.0",
+  "description": "Simple, clean Antigravity side-pane MCP App to enable or disable local MCP servers in mcp_config.json."
+}

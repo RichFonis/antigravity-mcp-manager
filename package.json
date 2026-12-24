@@ -1,0 +1,28 @@
+{
+  "name": "antigravity-mcp-manager",
+  "version": "1.0.0",
+  "description": "A simple, clean Antigravity side-pane plugin (MCP App) to toggle local MCP servers on and off.",
+  "type": "module",
+  "license": "MIT",
+  "scripts": {
+    "build": "node build.mjs",
+    "postinstall": "node build.mjs",
+    "start": "node server.mjs"
+  },
+  "keywords": [
+    "antigravity",
+    "mcp",
+    "mcp-app",
+    "mcp-manager",
+    "model-context-protocol",
+    "plugin"
+  ],
+  "dependencies": {
+    "@modelcontextprotocol/ext-apps": "^1.0.0",
+    "@modelcontextprotocol/sdk": "^1.0.0",
+    "zod": "^3.24.0"
+  },
+  "devDependencies": {
+    "esbuild": "^0.25.0"
+  }
+}
