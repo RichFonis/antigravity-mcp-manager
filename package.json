@@ -1,6 +1,6 @@
 {
   "name": "antigravity-mcp-manager",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "A simple, clean Antigravity side-pane plugin (MCP App) to toggle local MCP servers on and off.",
   "type": "module",
   "license": "MIT",

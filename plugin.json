@@ -1,5 +1,13 @@
 {
   "name": "mcp-manager",
-  "version": "1.0.0",
-  "description": "Simple, clean Antigravity side-pane MCP App to enable or disable local MCP servers in mcp_config.json."
+  "displayName": "MCP Manager",
+  "version": "1.1.0",
+  "description": "Simple, clean Antigravity side-pane MCP App to toggle, health-check, edit, and switch presets for local MCP servers.",
+  "logo": "assets/logo.svg",
+  "repository": "https://github.com/RichFonis/antigravity-mcp-manager",
+  "suggestedPrompts": [
+    "打开 MCP 开关面板",
+    "检查我当前开启了哪些 MCP 服务",
+    "帮我把不常用的 MCP 服务关掉释放内存"
+  ]
 }

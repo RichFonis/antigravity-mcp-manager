@@ -1,0 +1,127 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="520" viewBox="0 0 840 520" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="840" y2="520" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0F172A"/>
+      <stop offset="100%" stop-color="#1E293B"/>
+    </linearGradient>
+    <filter id="shadow" x="-10%" y="-10%" width="120%" height="125%">
+      <feDropShadow dx="0" dy="14" stdDeviation="18" flood-color="#000000" flood-opacity="0.45"/>
+    </filter>
+  </defs>
+  <rect width="840" height="520" rx="18" fill="url(#bg)"/>
+
+  <!-- Left headline -->
+  <g font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif">
+    <rect x="44" y="54" width="118" height="26" rx="13" fill="#3B82F6" fill-opacity="0.18" stroke="#3B82F6" stroke-opacity="0.45"/>
+    <text x="103" y="71" fill="#93C5FD" font-size="12" font-weight="600" text-anchor="middle">MCP App · v1.1.0</text>
+    <text x="44" y="128" fill="#F8FAFC" font-size="30" font-weight="700">Antigravity</text>
+    <text x="44" y="166" fill="#F8FAFC" font-size="30" font-weight="700">MCP Manager</text>
+    <text x="44" y="204" fill="#94A3B8" font-size="14">在 Antigravity 侧边栏一键开关、自检与</text>
+    <text x="44" y="226" fill="#94A3B8" font-size="14">管理你的本地 MCP 服务</text>
+
+    <!-- Feature bullets -->
+    <g fill="#CBD5E1" font-size="13">
+      <circle cx="52" cy="272" r="4" fill="#22C55E"/>
+      <text x="66" y="276">一键开关 + 自动调用 RefreshMcpServers</text>
+      <circle cx="52" cy="304" r="4" fill="#3B82F6"/>
+      <text x="66" y="308">场景预设（科研 / 网页 / 轻量一键切换）</text>
+      <circle cx="52" cy="336" r="4" fill="#A855F7"/>
+      <text x="66" y="340">真实 MCP 握手自检（工具数 &amp; 耗时）</text>
+      <circle cx="52" cy="368" r="4" fill="#F59E0B"/>
+      <text x="66" y="372">停用暂存于 mcp_config.disabled.json 防丢</text>
+      <circle cx="52" cy="400" r="4" fill="#EC4899"/>
+      <text x="66" y="404">可视化增删改配置 · 自适应明暗主题</text>
+    </g>
+  </g>
+
+  <!-- Right Side-pane UI Mockup -->
+  <g filter="url(#shadow)" transform="translate(410, 32)" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif">
+    <rect width="386" height="456" rx="14" fill="#18181B" stroke="#3F3F46" stroke-width="1"/>
+
+    <!-- Header -->
+    <text x="18" y="33" fill="#F4F4F5" font-size="15" font-weight="600">MCP 开关</text>
+    <rect x="92" y="18" width="44" height="20" rx="10" fill="#27272A"/>
+    <text x="114" y="32" fill="#A1A1AA" font-size="11" text-anchor="middle">3 / 4</text>
+
+    <rect x="200" y="16" width="54" height="24" rx="7" fill="#3B82F6"/>
+    <text x="227" y="32" fill="#FFFFFF" font-size="11.5" font-weight="500" text-anchor="middle">+ 添加</text>
+    <rect x="260" y="16" width="36" height="24" rx="7" fill="#27272A" stroke="#3F3F46"/>
+    <text x="278" y="32" fill="#E4E4E7" font-size="11" text-anchor="middle">全开</text>
+    <rect x="302" y="16" width="36" height="24" rx="7" fill="#27272A" stroke="#3F3F46"/>
+    <text x="320" y="32" fill="#E4E4E7" font-size="11" text-anchor="middle">全关</text>
+    <rect x="344" y="16" width="26" height="24" rx="7" fill="#27272A" stroke="#3F3F46"/>
+    <text x="357" y="32" fill="#E4E4E7" font-size="12" text-anchor="middle">↻</text>
+
+    <!-- Search + filter -->
+    <rect x="18" y="50" width="222" height="28" rx="8" fill="#232327" stroke="#3F3F46"/>
+    <text x="30" y="68" fill="#71717A" font-size="12">搜索 MCP 服务...</text>
+    <rect x="248" y="50" width="122" height="28" rx="8" fill="#232327" stroke="#3F3F46"/>
+    <rect x="251" y="53" width="38" height="22" rx="6" fill="#323238"/>
+    <text x="270" y="68" fill="#F4F4F5" font-size="11" text-anchor="middle">全部</text>
+    <text x="310" y="68" fill="#A1A1AA" font-size="11" text-anchor="middle">已开</text>
+    <text x="349" y="68" fill="#A1A1AA" font-size="11" text-anchor="middle">已关</text>
+
+    <!-- Preset Bar -->
+    <text x="18" y="101" fill="#71717A" font-size="11">预设</text>
+    <rect x="48" y="87" width="76" height="20" rx="10" fill="#3B82F6" fill-opacity="0.18" stroke="#3B82F6" stroke-opacity="0.55"/>
+    <text x="86" y="101" fill="#E4E4E7" font-size="11" text-anchor="middle">网页模式 ×</text>
+    <rect x="130" y="87" width="76" height="20" rx="10" fill="#27272A" stroke="#3F3F46"/>
+    <text x="168" y="101" fill="#D4D4D8" font-size="11" text-anchor="middle">科研计算 ×</text>
+    <rect x="212" y="87" width="76" height="20" rx="10" fill="none" stroke="#52525B" stroke-dasharray="3 2"/>
+    <text x="250" y="101" fill="#A1A1AA" font-size="11" text-anchor="middle">+ 存为预设</text>
+
+    <line x1="0" y1="118" x2="386" y2="118" stroke="#27272A"/>
+
+    <!-- Card 1 (ON + Health OK) -->
+    <g transform="translate(18, 130)">
+      <rect width="350" height="72" rx="11" fill="#222226" stroke="#323238"/>
+      <circle cx="18" cy="26" r="4" fill="#22C55E"/>
+      <text x="32" y="29" fill="#F4F4F5" font-size="13.5" font-weight="600">playwright</text>
+      <rect x="108" y="17" width="38" height="15" rx="4" fill="#323238"/>
+      <text x="127" y="28" fill="#A1A1AA" font-size="9.5" text-anchor="middle">STDIO</text>
+      <text x="32" y="46" fill="#A1A1AA" font-size="11.5">@playwright/mcp · --extension</text>
+      <text x="32" y="62" fill="#22C55E" font-size="11" font-weight="500">✓ 正常 · 25 个工具 · 307ms</text>
+      <rect x="298" y="24" width="38" height="22" rx="11" fill="#22C55E"/>
+      <circle cx="325" cy="35" r="9" fill="#FFFFFF"/>
+    </g>
+
+    <!-- Card 2 (ON) -->
+    <g transform="translate(18, 212)">
+      <rect width="350" height="58" rx="11" fill="#222226" stroke="#323238"/>
+      <circle cx="18" cy="29" r="4" fill="#22C55E"/>
+      <text x="32" y="26" fill="#F4F4F5" font-size="13.5" font-weight="600">chrome-devtools</text>
+      <rect x="150" y="14" width="38" height="15" rx="4" fill="#323238"/>
+      <text x="169" y="25" fill="#A1A1AA" font-size="9.5" text-anchor="middle">STDIO</text>
+      <text x="32" y="44" fill="#A1A1AA" font-size="11.5">chrome-devtools-mcp · --autoConnect</text>
+      <rect x="298" y="18" width="38" height="22" rx="11" fill="#22C55E"/>
+      <circle cx="325" cy="29" r="9" fill="#FFFFFF"/>
+    </g>
+
+    <!-- Card 3 (ON) -->
+    <g transform="translate(18, 280)">
+      <rect width="350" height="58" rx="11" fill="#222226" stroke="#323238"/>
+      <circle cx="18" cy="29" r="4" fill="#22C55E"/>
+      <text x="32" y="26" fill="#F4F4F5" font-size="13.5" font-weight="600">Wolfram</text>
+      <rect x="96" y="14" width="38" height="15" rx="4" fill="#323238"/>
+      <text x="115" y="25" fill="#A1A1AA" font-size="9.5" text-anchor="middle">STDIO</text>
+      <text x="32" y="44" fill="#A1A1AA" font-size="11.5">wolfram.exe</text>
+      <rect x="298" y="18" width="38" height="22" rx="11" fill="#22C55E"/>
+      <circle cx="325" cy="29" r="9" fill="#FFFFFF"/>
+    </g>
+
+    <!-- Card 4 (OFF) -->
+    <g transform="translate(18, 348)" opacity="0.7">
+      <rect width="350" height="58" rx="11" fill="#222226" stroke="#323238"/>
+      <circle cx="18" cy="29" r="4" fill="#71717A"/>
+      <text x="32" y="26" fill="#F4F4F5" font-size="13.5" font-weight="600">blender</text>
+      <rect x="90" y="14" width="38" height="15" rx="4" fill="#323238"/>
+      <text x="109" y="25" fill="#A1A1AA" font-size="9.5" text-anchor="middle">STDIO</text>
+      <text x="32" y="44" fill="#A1A1AA" font-size="11.5">uvx.exe · mcp-for-blender</text>
+      <rect x="298" y="18" width="38" height="22" rx="11" fill="#3F3F46"/>
+      <circle cx="309" cy="29" r="9" fill="#FFFFFF"/>
+    </g>
+
+    <!-- Footer -->
+    <text x="18" y="432" fill="#A1A1AA" font-size="11.5">▶ 插件内置 MCP（4）</text>
+  </g>
+</svg>

@@ -1,22 +1,26 @@
-# Antigravity MCP Manager
+# <img src="./assets/logo.svg" alt="MM Logo" width="32" align="absmiddle" /> Antigravity MCP Manager
 
-一个专为 **Google Antigravity** 打造的轻量、简洁的侧边栏 **MCP App 插件**，让你直接在右侧边栏或全局侧边栏中一键启用 / 禁用本地 `mcp_config.json` 里的 MCP 服务。
+<p align="center">
+  <img src="./assets/preview.svg" alt="Antigravity MCP Manager Preview" width="840" />
+</p>
 
-A lightweight, clean **MCP App** plugin for **Google Antigravity** that lets you toggle local MCP servers in `~/.gemini/config/mcp_config.json` directly from the side pane or sidebar.
+一个专为 **Google Antigravity** 打造的轻量、简洁的侧边栏 **MCP App 插件**，让你直接在右侧边栏或全局侧边栏中一键开关、自检、增删改与按场景切换本地 `mcp_config.json` 里的 MCP 服务。
+
+A lightweight, clean **MCP App** plugin for **Google Antigravity** that lets you toggle, health-check, edit, and switch presets for local MCP servers directly from the side pane or sidebar.
 
 ---
 
 ## 核心特性 / Features
 
-- **一键滑动开关 / Instant Toggles**：在 Antigravity 侧边栏中直接开启或关闭任意全局 MCP 服务（`stdio` / `http` 均支持），按需释放后台内存与上下文窗口。
-- **安全暂存，不丢配置 / Safe Vault & Auto Backup**：
-  - 关闭服务时，将原始配置（`command` / `args` / `env` / `url` 等）完整暂存至插件数据目录的 `disabled_servers.json`，并从 `mcp_config.json` 移除，确保客户端不再拉起进程。
-  - 重新开启时原样恢复，并在首次写入前自动备份原始配置为 `mcp_config.initial.bak.json`。
-- **自动同步刷新 / Live Refresh**：切换开关后自动调用 Antigravity 的 `RefreshMcpServers` 接口同步生效。
-- **搜索、筛选与批量操作 / Search, Filter & Batch**：支持关键字搜索、`全部 / 已开 / 已关` 筛选，以及 `全开 / 全关 / 刷新` 快捷按钮。
-- **详情展开与隐私保护 / Clean Details & Privacy**：点击服务卡片可查看启动命令、参数与环境变量名（仅展示键名，不暴露密钥值）；同时校验本地可执行文件路径是否存在。
-- **插件内置 MCP 视图 / Plugin MCP Overview**：底部折叠区展示插件托管的 MCP 服务，避免误操作。
-- **自适应明暗主题 / Theme Aware**：原生接入 Antigravity 主题变量，无缝适配浅色与深色模式。
+- **一键滑动开关 / Instant Toggles**：在 Antigravity 侧边栏中直接开启或关闭任意全局 MCP 服务（支持 `stdio` / `http`），按需释放后台内存与上下文窗口。
+- **场景预设 / Scene Presets (`v1.1.0`)**：一键将当前开启的服务组合保存为命名预设（如 `网页模式`、`科研计算`、`极简日常`），随时一键切换或删除。
+- **真实 MCP 协议健康自检 / Live Handshake Probe (`v1.1.0`)**：点击展开卡片中的 **「自检连接」**，实际发起 MCP `initialize` + `tools/list` 握手，返回真实可用状态、暴露工具数与响应耗时（例如 `✓ 正常 · 25 个工具 · 307ms`）或具体报错。
+- **可视化增删改 / Add, Edit & Delete (`v1.1.0`)**：支持在侧边栏直接新增、编辑或删除 `stdio` / `http` MCP 服务（环境变量只展示键名，不回显密钥值）。
+- **防卸载丢配置 / Uninstall-Safe Vault (`v1.1.0`)**：
+  - 关闭服务时将完整配置暂存至 `~/.gemini/config/mcp_config.disabled.json`（紧邻 `mcp_config.json`），**即使卸载本插件也不会丢失已停用的配置**。
+  - 首次修改前自动备份原始配置为 `mcp_config.initial.bak.json`。
+- **自动同步刷新 / Live Refresh**：变更配置后自动调用 Antigravity 的 `RefreshMcpServers` 接口同步生效。
+- **零白屏兜底 & 明暗主题自适应 / Resilient & Theme-Aware**：原生适配 Antigravity 浅色/深色主题；若未构建 `dist/app.html` 自动展示引导页而非崩溃白屏。
 
 ---
 
@@ -40,7 +44,9 @@ Set-Location "$env:USERPROFILE\.gemini\config\plugins\mcp-manager"
 npm install
 ```
 
-> **Windows 提示**：如果 Antigravity 启动时找不到全局 `node` 命令，可将 `mcp_config.json` 中的 `"command": "node"` 改为 Node.js 的绝对路径（例如 `"C:\\Program Files\\nodejs\\node.exe"`）。
+> **提示 / Tips**：
+> 1. `npm install` 会通过 `postinstall` 自动构建 `dist/app.html`。如果高版本 npm 拦截了安装脚本导致界面提示缺少 `dist/app.html`，在插件目录手动执行一次 `npm run build` 即可。
+> 2. **Windows PATH 提示**：如果 Antigravity 启动时找不到全局 `node` 命令，可将 `mcp_config.json` 中的 `"command": "node"` 改为 Node.js 绝对路径（例如 `"C:\\Program Files\\nodejs\\node.exe"`）。
 
 ### 2. 打开侧边栏面板
 
@@ -49,17 +55,19 @@ npm install
 
 ---
 
-## 工作原理 / How It Works
+## 数据文件说明 / Config Files
 
-- 读取 `~/.gemini/config/mcp_config.json`（活跃服务）与 `${PLUGIN_DATA}/disabled_servers.json`（已停用服务），合并展示完整列表。
-- 切换状态时以原子写方式更新两个 JSON 文件，随后向本地 Antigravity Language Server 的 `RefreshMcpServers` 端点发起刷新请求。
-- 前端界面通过 `@modelcontextprotocol/ext-apps` 在 `npm install`（`postinstall`）时自动打包为单个离线 HTML 文件（`dist/app.html`），零外链请求，遵循严格 CSP 沙箱策略。
+| 文件 | 用途 |
+| :--- | :--- |
+| `~/.gemini/config/mcp_config.json` | Antigravity 读取的活跃全局 MCP 配置 |
+| `~/.gemini/config/mcp_config.disabled.json` | 被关闭的 MCP 配置暂存库（卸载插件不丢失） |
+| `~/.gemini/config/mcp_manager.profiles.json` | 已保存的场景预设列表 |
 
 ---
 
 ## 开发与构建 / Development
 
-修改 `src/client.js` 或 `build.mjs` 中的界面样式后，运行以下命令重新打包 `dist/app.html`：
+修改 `src/client.js` 或 `build.mjs` 后，重新打包单文件 UI：
 
 ```bash
 npm run build
@@ -71,11 +79,12 @@ npm run build
 antigravity-mcp-manager/
 ├── plugin.json        # Antigravity 插件清单
 ├── mcp_config.json    # MCP 服务入口配置
-├── server.mjs         # MCP 后端与配置读写/刷新逻辑
+├── server.mjs         # MCP 后端（配置读写 / 预设 / 协议自检 / 自动刷新）
 ├── src/client.js      # 侧边栏前端交互逻辑
 ├── build.mjs          # esbuild 单文件 HTML 打包脚本
-├── dist/app.html      # 编译后的单文件 MCP App UI
-└── assets/logo.svg    # 插件图标
+└── assets/
+    ├── logo.svg       # 插件图标
+    └── preview.svg    # 界面预览图
 ```
 
 ---
